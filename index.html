@@ -1,0 +1,447 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2c5c48"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Almoço de Natal"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}[hidden]{display:none!important}img{max-width:100%}</style><script>
+window.claude={use:async function(n){
+  if(n!=='downloads')return null;
+  return {save:function(o){return new Promise(function(res,rej){try{
+    var b=new Blob([o.data],{type:/\.json$/.test(o.filename)?'application/json':'text/csv;charset=utf-8'});
+    var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);res()}catch(e){rej(e)}})}}
+}};
+function appDownload(name,text){return window.claude.use('downloads').then(function(d){return d.save({filename:name,data:text})})}
+</script></head><body><title>Almoço de Natal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{
+  /* Layout: uma coluna para celular. Cabeçalho com contagem regressiva e progresso, conteúdo por aba, abas fixas embaixo. */
+  --bg:#f2f5f3; --surface:#ffffff; --ink:#1d2823; --muted:#58675f; --line:#d9e1dc; --soft:#e7eeea;
+  --accent:#2c5c48; --on-accent:#f4fbf7; --good-bg:#dcebe3;
+  --berry:#9a3345; --berry-bg:#f6e4e7; --warn:#80530f; --warn-bg:#f4e8d0;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1613; --surface:#18221d; --ink:#e8efeb; --muted:#9baba3; --line:#2a3831; --soft:#212d27;
+    --accent:#7fc3a1; --on-accent:#0d1a14; --good-bg:#1f3629;
+    --berry:#e59aa6; --berry-bg:#3a2229; --warn:#e3b068; --warn-bg:#3a2d16;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1613; --surface:#18221d; --ink:#e8efeb; --muted:#9baba3; --line:#2a3831; --soft:#212d27;
+  --accent:#7fc3a1; --on-accent:#0d1a14; --good-bg:#1f3629;
+  --berry:#e59aa6; --berry-bg:#3a2229; --warn:#e3b068; --warn-bg:#3a2d16;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font-body);
+  padding-block:8px 104px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{padding-top:8px;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top h1{font-size:30px;line-height:1.1;font-weight:700}
+.count{display:flex;align-items:baseline;gap:10px}
+.count b{font-family:var(--font-display);font-size:56px;line-height:1;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.count span{font-size:16px;color:var(--muted)}
+.prog{display:flex;flex-direction:column;gap:6px}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.prog p{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.sec{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:18px;line-height:1.25}
+.card .sub{font-size:14px;color:var(--muted);margin-top:-6px}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.rows .row:first-child{border-top:0}
+.cb{width:28px;height:28px;border-radius:8px;border:2px solid var(--muted);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:transparent;padding:0;margin-top:1px}
+.cb svg{width:18px;height:18px}
+.cb[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.rt{min-width:0}
+.rt .t{font-weight:500;overflow-wrap:anywhere}
+.row.on .t{text-decoration:line-through;color:var(--muted)}
+.rt .q,.rt .d{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
+.chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.late{background:var(--berry-bg);color:var(--berry)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.kind{background:var(--good-bg);color:var(--accent)}
+.grp{font-size:13px;font-weight:600;color:var(--accent);margin-top:6px}
+.note{background:var(--warn-bg);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14px}
+.tl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px}
+.tm{font-family:var(--font-display);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;color:var(--accent);padding-top:10px}
+.tm small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);min-height:32px;display:flex;align-items:center}
+details ol{list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;margin-top:6px}
+.menu{display:flex;flex-direction:column}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.menu .mi:first-child{border-top:0}
+.mi .n{font-weight:500;overflow-wrap:anywhere}
+.mi .n small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.mi .qq{font-size:14px;color:var(--muted);text-align:right;max-width:190px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px}
+.btn.danger{color:var(--berry);border-color:var(--berry)}
+.empty{text-align:center;color:var(--muted);padding:16px 8px;font-size:15px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
+.tabs button{border:0;background:transparent;min-height:48px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.tabs button[aria-current="page"]{color:var(--accent);background:var(--soft)}
+.sync{font-size:12px;color:var(--muted)}
+.eb{width:40px;height:40px;border:0;background:transparent;color:var(--muted);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.eb svg{width:20px;height:20px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.add{border-style:dashed;color:var(--accent)}
+#sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(10,18,14,.55)}
+.panel{position:relative;width:100%;max-width:600px;max-height:90%;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);align-self:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.in{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;min-width:0}
+.ta{min-height:88px;padding:10px 12px;resize:vertical;line-height:1.4;display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns .btn{flex:1 1 140px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div><p class="eyebrow">Sexta, 25/12/2026 · 7 pessoas</p><h1>Almoço de Natal</h1></div>
+    <div class="count" id="count"></div>
+    <div class="prog" id="prog"></div>
+  </header>
+  <main id="view" class="wrap" style="gap:16px"></main>
+  <p class="sync" id="sync"></p>
+</div>
+<nav class="tabs" id="tabs" aria-label="Seções"></nav>
+<div id="sheet" hidden></div>
+<input id="bk" type="file" accept="application/json,.json" hidden>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var pad=function(n){return String(n).padStart(2,'0')};
+var XMAS='2026-12-25';
+var DOW=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function dt(k){return new Date(k+'T12:00:00')}
+function fmtDate(k){var d=dt(k);return DOW[d.getDay()]+', '+d.getDate()+'/'+pad(d.getMonth()+1)}
+function shortDate(k){var d=dt(k);return d.getDate()+'/'+pad(d.getMonth()+1)}
+function diffDays(a,b){return Math.round((dt(b)-dt(a))/86400000)}
+
+/* ---------- dados do plano ---------- */
+var SHOP=[
+ {id:'s1',from:'2026-12-20',due:'2026-12-20',title:'Domingo, 20/12',sub:'Mercearia, bebidas e frutas firmes',groups:[
+  {g:'Mercearia',items:[['arroz','Arroz branco','700 a 850 g crus'],['feijao','Feijão','500 g crus'],['flocao','Flocão de milho','400 a 500 g'],['maionese','Maionese','200 g'],['massa','Massa seca para o macarrão','500 g (a lista original pede 500 a 700 g)'],['tomate','Tomate pelado ou passata','1 lata ou caixa'],['qralado','Queijo ralado','']]},
+  {g:'Temperos secos',items:[['paprica','Páprica doce ou defumada',''],['pimenta','Pimenta-do-reino',''],['louro','Folha de louro',''],['sal','Sal','']]},
+  {g:'Sobremesas e pães de frios',items:[['panetone','Panetone','1 de 500 g'],['sobremesas','Ingredientes das sobremesas geladas (pavê ou mousse)','cerca de 1,2 a 1,5 kg no total'],['paes','Ingredientes dos pães de frios','']]},
+  {g:'Bebidas',items:[['espumante','Espumante ou vinho','3 a 4 garrafas'],['coca','Coca-Cola 2 L','2 garrafas'],['sprite','Sprite','2 garrafas'],['guarana','Guaraná Zero','1'],['suco','Suco de laranja','2']]},
+  {g:'Frutas firmes',items:[['abacaxi','Abacaxi pérola',''],['manga','Manga Palmer',''],['pessego','Pêssego ou ameixa','']]}
+ ]},
+ {id:'s2',from:'2026-12-21',due:'2026-12-22',title:'Segunda e terça, 21 e 22/12',sub:'Carnes e refrigerados',warn:'Compre o chester na segunda. O descongelamento começa na terça às 9h.',groups:[
+  {g:'Carnes',items:[['chester','Aurora Blesser (chester)','3,0 a 3,5 kg'],['calabresa','Linguiça calabresa (para o feijão)','']]},
+  {g:'Lasanha e bechamel',items:[['massalasanha','Massa de lasanha',''],['leite','Leite',''],['manteiga','Manteiga','200 g sem sal para o chester, mais a do bechamel'],['farinha','Farinha de trigo',''],['mucarelal','Muçarela (lasanha)',''],['parmesao','Queijo parmesão','']]},
+  {g:'Frios para os pães',items:[['requeijao','Requeijão','1 pote'],['mucarelap','Muçarela','500 g'],['presunto','Presunto','300 g']]}
+ ]},
+ {id:'s3',from:'2026-12-23',due:'2026-12-23',title:'Quarta, 23/12',sub:'Hortifrúti e frutas delicadas',groups:[
+  {g:'Hortifrúti',items:[['ervas','Ervas frescas: alecrim, tomilho e sálvia ou orégano',''],['alho','Alho','2 cabeças'],['cebola','Cebolas',''],['limao','Limão-siciliano (ou laranja)','1']]},
+  {g:'Frutas delicadas',items:[['uva','Uva Niágara',''],['cereja','Cerejas frescas',''],['morango','Morangos','']]}
+ ]},
+ {id:'sx',from:'2026-12-20',due:'2026-12-23',title:'Fora da lista de compras',sub:'Aparecem nas quantidades ou no preparo do plano, mas não na lista',warn:'Confirme se você quer mesmo estes itens. A salada de maionese não está no cardápio.',groups:[
+  {g:'Salada de maionese especial',items:[['batata','Batata Asterix','1,2 a 1,5 kg'],['frangopeito','Peito de frango','600 a 800 g'],['bacon','Bacon','250 a 300 g']]},
+  {g:'Macarrão à moda toscana',items:[['toscana','Linguiça toscana fresca','500 a 600 g']]},
+  {g:'Citados no preparo',items:[['barbante','Barbante de cozinha',''],['aluminio','Papel-alumínio',''],['toalha','Papel-toalha',''],['termometro','Termômetro de cozinha','']]}
+ ]}
+];
+var STEPS=[
+ 'Retirar o saquinho de miúdos da cavidade e secar muito bem a pele com papel-toalha.',
+ 'Misturar a manteiga temperada, sem sal extra porque o Blesser já vem temperado: 200 g de manteiga sem sal em ponto de pomada, 4 dentes de alho picados, raspas e suco de 1 limão-siciliano (ou laranja), ervas frescas picadas (alecrim, tomilho e sálvia), 1 colher de chá de páprica e pimenta-do-reino.',
+ 'Descolar a pele do peito com os dedos e espalhar metade da manteiga direto na carne. Esfregar o resto por fora, no peito, nas coxas e nas asas.',
+ 'Colocar na cavidade 1 cebola em quartos, 1 cabeça de alho cortada ao meio e ramos de ervas. Prender as asas e amarrar as coxas com barbante.',
+ 'Cobrir e manter na geladeira até a manhã do dia 25, por cerca de 24 h.'
+];
+var PREP=[
+ {id:'p-alinha',date:'2026-12-19',time:'',title:'Alinhar com a família',detail:'Confirmar restrições alimentares e dividir sobremesas e bebidas.'},
+ {id:'p-freezer',date:'2026-12-22',time:'09:00',title:'Tirar o Aurora Blesser do freezer',detail:'Passar para a geladeira. Descongelamento seguro de 48 a 72 h.'},
+ {id:'p-feijao',date:'2026-12-23',time:'',title:'Cozinhar e temperar o feijão',detail:'Com folha de louro e calabresa. Guardar em pote fechado na geladeira.'},
+ {id:'p-sobremesa',date:'2026-12-23',time:'',title:'Preparar as sobremesas geladas',detail:'Pavê ou mousse. Deixar gelar.'},
+ {id:'p-tempero',date:'2026-12-24',time:'',title:'Temperar o Aurora Blesser',detail:'Véspera. Descansa na geladeira por cerca de 24 h.',steps:STEPS},
+ {id:'p-lasanha',date:'2026-12-24',time:'',title:'Bechamel e montagem da lasanha',detail:'Montar com massa, bechamel, muçarela e parmesão. Guardar na geladeira para assar no dia 25.'},
+ {id:'p-paes',date:'2026-12-24',time:'',title:'Assar os pães de frios',detail:'Para o café da manhã do dia 25.'},
+ {id:'p-secos',date:'2026-12-24',time:'',title:'Separar os ingredientes secos',detail:'Do arroz e da farofa de cuscuz.'},
+ {id:'p-0745',date:'2026-12-25',time:'07:45',end:'08:00',title:'Tirar o Blesser da geladeira e ligar o forno',detail:'Forno a 200 °C. Colocar 1 xícara de água ou caldo no fundo da assadeira e cobrir bem com papel-alumínio.'},
+ {id:'p-0800',date:'2026-12-25',time:'08:00',end:'09:00',title:'Café da manhã',detail:'Pães de frios assados na véspera.'},
+ {id:'p-0815',date:'2026-12-25',time:'08:15',end:'10:15',title:'Forno, etapa 1',detail:'Blesser coberto com alumínio a 200 °C, de 1h30 a 2h.'},
+ {id:'p-1015',date:'2026-12-25',time:'10:15',end:'10:55',title:'Forno, etapa 2',detail:'Tirar o alumínio, subir para 220 °C e regar com o caldo e a manteiga da assadeira a cada 15 min até dourar. Total de forno de 2h30 a 3h30, conforme o forno e o peso.'},
+ {id:'p-1030',date:'2026-12-25',time:'10:30',end:'11:15',title:'Lasanha no forno',detail:'Assar e gratinar, em paralelo ao chester.'},
+ {id:'p-1055',date:'2026-12-25',time:'10:55',end:'11:20',title:'Descanso do chester',detail:'15 a 20 min, frouxamente coberto, antes de fatiar.'},
+ {id:'p-1100',date:'2026-12-25',time:'11:00',end:'11:30',title:'Acompanhamentos quentes',detail:'Arroz branco, farofa de cuscuz, reaquecer o feijão e cozinhar o macarrão al dente com o molho toscana reaquecido.'},
+ {id:'p-1130',date:'2026-12-25',time:'11:30',end:'12:30',title:'Fatiar e servir o almoço',detail:'Depois, sobremesas geladas, panetone e frutas frescas.'}
+];
+var CHECK=[
+ ['Chester na segunda','O descongelamento começa na terça às 9h, então a compra precisa estar feita na segunda.'],
+ ['Descongelar 3,5 kg','48 h de geladeira podem não bastar. Se ainda estiver duro na quinta, termine o descongelamento em água fria, em saco fechado, antes de temperar.'],
+ ['Forno único','A lasanha entra às 10:30, enquanto o chester está a 220 °C até 10:55. Confirme que cabem juntos.'],
+ ['Ponto da ave','O forno pode passar das 2h40 do cronograma. Use o termômetro e tire a ave quando o ponto mais grosso da coxa chegar a 74 °C.'],
+ ['Lasanha fora do cardápio','Ela está nas compras e no cronograma, mas não no cardápio consolidado.']
+];
+var MENU=[
+ {g:'Café da manhã, 8h às 9h',items:[['Pães de frios assados na véspera','','requeijão, muçarela e presunto']]},
+ {g:'Prato principal',items:[['Aurora Blesser (chester pré-temperado)','Finalizado com manteiga de ervas sob a pele','3,0 a 3,5 kg']]},
+ {g:'Acompanhamentos',items:[['Arroz branco (ou natalino)','','700 a 850 g crus, rende 2 a 2,5 kg'],['Feijão temperado','Folha de louro e calabresa','500 g crus'],['Farofa de cuscuz','Flocão de milho','400 a 500 g de flocão'],['Macarrão à moda toscana','Linguiça toscana fresca e molho de tomate','500 g de massa, 500 a 600 g de linguiça, 1 lata de tomate'],['Lasanha','Só aparece nas compras e no cronograma','']]},
+ {g:'Sobremesas e frutas',items:[['Sobremesas geladas','Pavê ou mousse','150 a 200 g por pessoa, cerca de 1,2 a 1,5 kg'],['Panetone','','1 de 500 g'],['Mesa de frutas frescas','Uva Niágara, abacaxi pérola, manga Palmer, pêssegos ou ameixas, cerejas e morangos','2,5 a 3 kg variados']]},
+ {g:'Bebidas',items:[['Espumante ou vinho','','3 a 4 garrafas, 1 para cada 2 a 3 pessoas'],['Refrigerantes e sucos','2 Coca-Cola 2 L, 2 Sprite, 1 Guaraná Zero, 2 sucos de laranja','400 a 500 ml por pessoa de cada tipo, cerca de 3 L']]},
+ {g:'Fora do cardápio',items:[['Salada de maionese especial','Está nas quantidades, mas não no cardápio','1,2 a 1,5 kg de batata, 600 a 800 g de frango, 250 a 300 g de bacon, 200 g de maionese']]}
+];
+var REMOVED='Removidos do plano: tábua de frios de entrada, bruschettas, patê de ricota, sobrecoxas extras e rabanadas.';
+
+/* ---------- tarefas ---------- */
+var BASE=[];
+SHOP.forEach(function(st){st.groups.forEach(function(g){g.items.forEach(function(it){BASE.push({id:'c-'+st.id+'-'+it[0],kind:'compra',stage:st.id,group:g.g,title:it[1],qty:it[2]})})})});
+PREP.forEach(function(p){BASE.push({id:p.id,kind:'preparo',stage:p.date,time:p.time||'',end:p.end||'',title:p.title,detail:p.detail||'',steps:p.steps})});
+var TASKS=[];
+function stageOf(id){return SHOP.filter(function(x){return x.id===id})[0]}
+function rebuild(){
+  var m={},order=[];
+  BASE.forEach(function(t){m[t.id]=t;order.push(t.id)});
+  Object.keys(S.items).sort(function(a,b){return (S.items[a].at||'')<(S.items[b].at||'')?-1:1}).forEach(function(id){
+    var o=S.items[id];
+    if(o.deleted){delete m[id];return}
+    if(!m[id])order.push(id);
+    m[id]=Object.assign({},m[id]||{},o,{id:id});
+  });
+  TASKS=[];
+  order.forEach(function(id){
+    var t=m[id];if(!t)return;
+    var x=Object.assign({qty:'',detail:'',time:'',end:''},t);
+    if(x.kind==='compra'){var st=stageOf(x.stage)||SHOP[0];x.stage=st.id;x.from=st.from;x.due=st.due;x.group=x.group||'Outros'}
+    else{x.from=x.stage;x.due=x.stage}
+    TASKS.push(x);
+  });
+}
+
+/* ---------- estado e gravação ---------- */
+var S={tab:'agora',done:{},items:{},sheet:null,confirmR:false,db:null,mode:'conn',ready:false,confirm:false,focus:null};
+var LS='almoco-natal-v1',LSI='almoco-natal-items-v1';
+function localSave(){try{localStorage.setItem(LS,JSON.stringify(S.done))}catch(e){}}
+function localLoad(){try{S.done=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){S.done={}}try{S.items=JSON.parse(localStorage.getItem(LSI)||'{}')||{}}catch(e){S.items={}}rebuild()}
+function itemsLocalSave(){try{localStorage.setItem(LSI,JSON.stringify(S.items))}catch(e){}}
+var DOTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>';
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function toggle(id){
+  var on=!S.done[id];
+  if(on)S.done[id]=true;else delete S.done[id];
+  S.focus=id;render();
+  if(S.db){
+    var ref=S.db.doc('done/'+id);
+    (on?ref.set({on:true,at:new Date().toISOString()}):ref.delete()).then(function(){setSync('ok')}).catch(function(){setSync('err')});
+  }else localSave();
+}
+function clearAll(){
+  var ids=Object.keys(S.done);S.done={};S.confirm=false;render();
+  if(S.db)ids.forEach(function(id){S.db.doc('done/'+id).delete().catch(function(){setSync('err')})});else localSave();
+}
+function setSync(m){
+  var t={ok:'Salvo na nuvem.',local:'Marcações salvas só neste aparelho.',err:'Não consegui salvar agora. Tente de novo.',conn:'Conectando…'}[m]||'';
+  $('#sync').textContent=t;
+}
+
+/* ---------- peças de tela ---------- */
+function row(t,opts){
+  opts=opts||{};
+  var on=!!S.done[t.id],today=todayKey(),meta='';
+  if(opts.late)meta+='<span class="chip late">Atrasado desde '+shortDate(t.due)+'</span>';
+  if(opts.kind)meta+='<span class="chip kind">'+(t.kind==='compra'?'Compra':'Preparo')+'</span>';
+  if(opts.date)meta+='<span class="chip">'+fmtDate(t.from===t.due?t.due:t.from)+(t.from!==t.due?' a '+shortDate(t.due):'')+'</span>';
+  if(t.time&&opts.time)meta+='<span class="chip">'+t.time+'</span>';
+  var steps='';
+  if(t.steps)steps='<details><summary>Ver o passo a passo</summary><ol>'+t.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details>';
+  return '<li class="row'+(on?' on':'')+'"><button class="cb" data-id="'+esc(t.id)+'" aria-pressed="'+on+'" aria-label="'+esc(t.title)+'">'+ICON+'</button><div class="rt"><p class="t">'+esc(t.title)+'</p>'+(t.qty?'<p class="q">'+esc(t.qty)+'</p>':'')+(t.detail?'<p class="d">'+esc(t.detail)+'</p>':'')+(meta?'<p class="meta">'+meta+'</p>':'')+steps+'</div><button class="eb" data-edit="'+esc(t.id)+'" aria-label="Editar '+esc(t.title)+'">'+DOTS+'</button></li>';
+}
+function pending(){return TASKS.filter(function(t){return !S.done[t.id]})}
+function byDue(a,b){return (a.due<b.due?-1:a.due>b.due?1:0)||String(a.time).localeCompare(String(b.time))}
+
+function shopSummary(list,late){
+  var by={},order=[];
+  list.forEach(function(t){if(!by[t.stage]){by[t.stage]=0;order.push(t.stage)}by[t.stage]++});
+  return order.map(function(sid){
+    var s=SHOP.filter(function(x){return x.id===sid})[0],all=TASKS.filter(function(t){return t.stage===sid&&t.kind==='compra'}).length,left=by[sid];
+    var label=sid==='sx'?'Itens fora da lista':s.sub;
+    var when=late?'<span class="chip late">Atrasado desde '+shortDate(s.due)+'</span>':'<span class="chip">'+(s.from===s.due?fmtDate(s.due):fmtDate(s.from)+' a '+shortDate(s.due))+'</span>';
+    return '<li class="row" style="grid-template-columns:minmax(0,1fr)"><div class="rt"><p class="t">Compras: '+esc(label)+'</p><p class="q">'+(all-left)+' de '+all+' itens comprados</p><p class="meta">'+when+'</p><button class="btn" data-tab="compras" style="margin-top:8px;min-height:40px">Abrir a lista de compras</button></div></li>';
+  }).join('');
+}
+function viewAgora(){
+  var tk=todayKey(),p=pending(),h='';
+  var isShop=function(t){return t.kind==='compra'},isPrep=function(t){return t.kind==='preparo'};
+  var blocks=function(list,opts){return list.filter(isPrep).map(function(t){return row(t,opts)}).join('')+shopSummary(list.filter(isShop),opts.late)};
+  var late=p.filter(function(t){return t.due<tk}).sort(byDue);
+  var now=p.filter(function(t){return t.from<=tk&&t.due>=tk}).sort(function(a,b){return String(a.time).localeCompare(String(b.time))});
+  var future=p.filter(function(t){return t.from>tk}).sort(function(a,b){return a.from<b.from?-1:a.from>b.from?1:String(a.time).localeCompare(String(b.time))});
+  var nextDate=future.length?future[0].from:null;
+  var next=nextDate?future.filter(function(t){return t.from===nextDate}):[];
+  if(late.length)h+='<section class="card"><h2>Atrasado</h2><ul class="rows">'+blocks(late,{late:true})+'</ul></section>';
+  if(now.length)h+='<section class="card"><h2>Para hoje, '+fmtDate(tk)+'</h2><ul class="rows">'+blocks(now,{time:true})+'</ul></section>';
+  else if(!late.length&&next.length)h+='<div class="empty">Nada para hoje. Aproveite.</div>';
+  if(next.length)h+='<section class="card"><h2>Próximo: '+fmtDate(nextDate)+'</h2><ul class="rows">'+blocks(next,{time:true})+'</ul></section>';
+  if(!p.length)h+='<div class="card"><h2>Tudo pronto</h2><p class="sub">Todas as tarefas foram marcadas. Bom Natal.</p></div>';
+  h+='<section class="card"><h2>Para conferir</h2><p class="sub">Pontos que encontrei ao organizar o plano.</p><ul class="rows">'+CHECK.map(function(c){return '<li class="row" style="grid-template-columns:minmax(0,1fr)"><div class="rt"><p class="t">'+esc(c[0])+'</p><p class="d">'+esc(c[1])+'</p></div></li>'}).join('')+'</ul></section>';
+  h+='<button class="btn'+(S.confirmR?' danger':'')+'" data-act="restore">'+(S.confirmR?'Toque de novo para restaurar a lista original':'Restaurar a lista original')+'</button>';
+  h+='<section class="card"><h2>Backup</h2><p class="sub">Seus dados ficam só neste celular. Baixe uma cópia de vez em quando.</p><div class="btns"><button class="btn" data-act="backup">Baixar backup</button><button class="btn" data-act="loadbk">Restaurar backup</button></div></section>';
+  h+='<button class="btn'+(S.confirm?' danger':'')+'" data-act="clear">'+(S.confirm?'Toque de novo para limpar todas as marcações':'Limpar todas as marcações')+'</button>';
+  return h;
+}
+function rowOf(t){return row(t)}
+function viewCompras(){
+  return SHOP.map(function(st){
+    var items=TASKS.filter(function(t){return t.kind==='compra'&&t.stage===st.id}),d=items.filter(function(t){return S.done[t.id]}).length;
+    var h='<section class="card"><h2>'+esc(st.title)+'</h2><p class="sub">'+esc(st.sub)+' · '+d+' de '+items.length+'</p>';
+    if(st.warn)h+='<p class="note">'+esc(st.warn)+'</p>';
+    var groups=[];items.forEach(function(t){if(groups.indexOf(t.group)<0)groups.push(t.group)});
+    groups.forEach(function(g){h+='<p class="grp">'+esc(g)+'</p><ul class="rows">'+items.filter(function(t){return t.group===g}).map(rowOf).join('')+'</ul>'});
+    if(!items.length)h+='<p class="sub">Nenhum item nesta etapa.</p>';
+    return h+'<button class="btn add" data-add="compra:'+st.id+'">+ Adicionar item</button></section>';
+  }).join('');
+}
+function viewPreparo(){
+  var prep=TASKS.filter(function(t){return t.kind==='preparo'}),dates=[];
+  prep.forEach(function(t){if(dates.indexOf(t.stage)<0)dates.push(t.stage)});
+  dates.sort();
+  var h=dates.map(function(d){
+    var list=prep.filter(function(t){return t.stage===d}).sort(function(a,b){return String(a.time).localeCompare(String(b.time))}),big=d===XMAS;
+    var x='<section class="card"><h2>'+fmtDate(d)+(big?' · Dia do Natal':'')+'</h2>';
+    x+=big?'<div class="rows">'+list.map(function(t){return '<div class="tl"><div class="tm">'+esc(t.time||'')+(t.end?'<small>até '+esc(t.end)+'</small>':'')+'</div><ul class="rows">'+row(t)+'</ul></div>'}).join('')+'</div>':'<ul class="rows">'+list.map(function(t){return row(t,{time:true})}).join('')+'</ul>';
+    return x+'<button class="btn add" data-add="preparo:'+d+'">+ Adicionar tarefa</button></section>';
+  }).join('');
+  return h+'<button class="btn add" data-add="preparo:">+ Tarefa em outro dia</button>';
+}
+function viewCardapio(){
+  var h=MENU.map(function(m){
+    return '<section class="card"><h2>'+esc(m.g)+'</h2><div class="menu">'+m.items.map(function(i){return '<div class="mi"><p class="n">'+esc(i[0])+(i[1]?'<small>'+esc(i[1])+'</small>':'')+'</p><p class="qq">'+esc(i[2])+'</p></div>'}).join('')+'</div></section>';
+  }).join('');
+  return h+'<p class="sub" style="font-size:14px;color:var(--muted)">'+esc(REMOVED)+'</p>';
+}
+
+var sheetEl=null;
+function openSheet(title,html){
+  sheetEl.innerHTML='<div class="scrim" data-act="sheet-close"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="grab"></div><h2 id="sh-t">'+esc(title)+'</h2>'+html+'</div>';
+  sheetEl.hidden=false;
+  var f=sheetEl.querySelector('input,select,textarea');if(f)f.focus();
+}
+function closeSheet(){sheetEl.hidden=true;sheetEl.innerHTML='';S.sheet=null}
+function itemWrite(id,data){
+  if(data)S.items[id]=data;else delete S.items[id];
+  rebuild();render();
+  if(S.db){var ref=S.db.doc('items/'+id);(data?ref.set(data):ref.delete()).then(function(){setSync('ok')}).catch(function(){setSync('err')})}
+  else itemsLocalSave();
+}
+function editor(id,kind,ctx){
+  var t=id?TASKS.filter(function(x){return x.id===id})[0]:null;
+  if(id&&!t)return;
+  kind=t?t.kind:kind;
+  var h='<div class="field"><label for="e-title">'+(kind==='compra'?'Item':'Tarefa')+'</label><input class="in" id="e-title" maxlength="120" value="'+esc(t?t.title:'')+'"></div>';
+  if(kind==='compra'){
+    var st=t?t.stage:(ctx||'s1'),groups=[];
+    TASKS.forEach(function(x){if(x.kind==='compra'&&groups.indexOf(x.group)<0)groups.push(x.group)});
+    h+='<div class="field"><label for="e-qty">Quantidade</label><input class="in" id="e-qty" maxlength="120" placeholder="Ex.: 500 g" value="'+esc(t?t.qty:'')+'"></div>'+
+      '<div class="field"><label for="e-stage">Etapa de compra</label><select class="in" id="e-stage">'+SHOP.map(function(x){return '<option value="'+x.id+'"'+(x.id===st?' selected':'')+'>'+esc(x.title)+'</option>'}).join('')+'</select></div>'+
+      '<div class="field"><label for="e-group">Grupo</label><input class="in" id="e-group" list="e-groups" maxlength="60" placeholder="Ex.: Bebidas" value="'+esc(t?t.group:'')+'"><datalist id="e-groups">'+groups.map(function(g){return '<option value="'+esc(g)+'">'}).join('')+'</datalist></div>';
+  }else{
+    var dd=t?t.stage:(ctx||todayKey());
+    h+='<div class="field"><label for="e-date">Dia</label><input class="in" type="date" id="e-date" value="'+esc(dd)+'"></div>'+
+      '<div class="row2"><div class="field"><label for="e-time">Horário</label><input class="in" type="time" id="e-time" value="'+esc(t?t.time:'')+'"></div><div class="field"><label for="e-end">Até</label><input class="in" type="time" id="e-end" value="'+esc(t?t.end:'')+'"></div></div>'+
+      '<div class="field"><label for="e-detail">Detalhes</label><textarea class="in ta" id="e-detail" rows="3" maxlength="600">'+esc(t?t.detail:'')+'</textarea></div>';
+  }
+  h+='<p class="chip late" id="e-err" hidden></p><div class="btns"><button class="btn primary" data-act="e-save">Salvar</button>'+(t?'<button class="btn danger" data-act="e-del">Excluir</button>':'')+'</div>';
+  S.sheet={id:id,kind:kind,confirm:false};
+  openSheet(t?'Editar':'Adicionar',h);
+}
+function editorError(m){var e=$('#e-err');e.textContent=m;e.hidden=false}
+function editorSave(){
+  var sh=S.sheet;if(!sh)return;
+  var title=$('#e-title').value.trim();
+  if(!title){editorError('Digite um nome.');return}
+  var id=sh.id||'u'+Math.random().toString(36).slice(2,9),old=S.items[id],data;
+  if(sh.kind==='compra'){
+    data={kind:'compra',stage:$('#e-stage').value,group:($('#e-group').value.trim()||'Outros').slice(0,60),title:title.slice(0,120),qty:$('#e-qty').value.trim().slice(0,120)};
+  }else{
+    var d=$('#e-date').value;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){editorError('Escolha o dia.');return}
+    data={kind:'preparo',stage:d,time:$('#e-time').value||'',end:$('#e-end').value||'',title:title.slice(0,120),detail:$('#e-detail').value.trim().slice(0,600)};
+  }
+  data.at=(old&&old.at)||new Date().toISOString();
+  itemWrite(id,data);closeSheet();
+}
+function editorDelete(){
+  var sh=S.sheet;if(!sh||!sh.id)return;
+  if(!sh.confirm){sh.confirm=true;var b=sheetEl.querySelector('[data-act="e-del"]');if(b)b.textContent='Toque de novo para excluir';return}
+  var id=sh.id,isBase=BASE.some(function(x){return x.id===id});
+  itemWrite(id,isBase?{deleted:true,at:new Date().toISOString()}:null);
+  if(S.done[id]){delete S.done[id];if(S.db)S.db.doc('done/'+id).delete().catch(function(){setSync('err')});else localSave();render()}
+  closeSheet();
+}
+function restoreAll(){
+  var ids=Object.keys(S.items);S.items={};S.confirmR=false;rebuild();render();
+  if(S.db)ids.forEach(function(id){S.db.doc('items/'+id).delete().catch(function(){setSync('err')})});else itemsLocalSave();
+}
+function render(){
+  var f={agora:viewAgora,compras:viewCompras,preparo:viewPreparo,cardapio:viewCardapio};
+  $('#view').innerHTML=(f[S.tab]||viewAgora)();
+  var tk=todayKey(),dd=diffDays(tk,XMAS);
+  $('#count').innerHTML=dd>1?'<b>'+dd+'</b><span>dias para o Natal</span>':dd===1?'<b>1</b><span>dia. O Natal é amanhã</span>':dd===0?'<b>Hoje</b><span>é dia de Natal</span>':'<b>Feliz</b><span>Natal</span>';
+  var tot=TASKS.length,dn=TASKS.filter(function(t){return S.done[t.id]}).length,pc=Math.round(dn/tot*100);
+  $('#prog').innerHTML='<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+tot+'" aria-valuenow="'+dn+'" aria-label="Progresso geral"><i style="width:'+pc+'%"></i></div><p><span>'+dn+' de '+tot+' tarefas feitas</span><span>'+pc+'%</span></p>';
+  var T=[['agora','Agora'],['compras','Compras'],['preparo','Preparo'],['cardapio','Cardápio']];
+  $('#tabs').innerHTML=T.map(function(t){return '<button data-tab="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>'}).join('');
+  if(S.focus){var el=document.querySelector('[data-id="'+S.focus+'"]');if(el)el.focus({preventScroll:true});S.focus=null}
+}
+function route(){var h=(location.hash||'').slice(1);if(['agora','compras','preparo','cardapio'].indexOf(h)>=0)S.tab=h;render()}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.cb');if(c){toggle(c.dataset.id);return}
+  var ed=e.target.closest('[data-edit]');if(ed){editor(ed.dataset.edit);return}
+  var ad=e.target.closest('[data-add]');if(ad){var pp=ad.dataset.add.split(':');editor(null,pp[0],pp[1]||'');return}
+  var t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;S.confirm=false;try{history.replaceState(null,'','#'+S.tab)}catch(x){location.hash=S.tab}render();window.scrollTo(0,0);return}
+  var a=e.target.closest('[data-act]');
+  if(a&&a.dataset.act==='backup'){var n=new Date(),p=function(x){return String(x).padStart(2,'0')};appDownload('almoco-natal-backup-'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'.json',JSON.stringify({app:'almoco-natal',v:1,done:S.done,items:S.items}));return}
+  if(a&&a.dataset.act==='loadbk'){$('#bk').click();return}
+  if(a&&a.dataset.act==='sheet-close'){closeSheet();return}
+  if(a&&a.dataset.act==='e-save'){editorSave();return}
+  if(a&&a.dataset.act==='e-del'){editorDelete();return}
+  if(a&&a.dataset.act==='restore'){if(!S.confirmR){S.confirmR=true;render();setTimeout(function(){if(S.confirmR){S.confirmR=false;render()}},4000)}else restoreAll();return}
+  if(a&&a.dataset.act==='clear'){if(!S.confirm){S.confirm=true;render();setTimeout(function(){if(S.confirm){S.confirm=false;render()}},4000)}else clearAll()}
+});
+window.addEventListener('hashchange',route);
+$('#bk').addEventListener('change',function(e){var f=e.target.files[0];e.target.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(j.app!=='almoco-natal')throw 0;S.done=j.done||{};S.items=j.items||{};localSave();itemsLocalSave();rebuild();render()}catch(x){alert('Arquivo de backup inválido.')}};r.readAsText(f)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheetEl&&!sheetEl.hidden)closeSheet()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
+
+async function init(){
+  sheetEl=$('#sheet');rebuild();route();setSync('conn');
+  var db=null;
+  try{db=await (window.claude&&window.claude.use?window.claude.use('db'):null)}catch(e){}
+  if(!db){localLoad();S.mode='local';setSync('local');render();return}
+  S.db=db;S.mode='db';
+  db.collection('items').onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S.items=m;rebuild();render()},function(){setSync('err')});
+  db.collection('done').onSnapshot(function(snap){
+    var m={};snap.docs.forEach(function(d){m[d.id]=true});
+    S.done=m;
+    if(!snap.metadata.fromCache)setSync('ok');
+    render();
+  },function(){setSync('err')});
+}
+init();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}</script></body></html>
